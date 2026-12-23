@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050505"><meta name="description" content="Compare a resume against a job description with private, explainable skills and keyword analysis."><title>HireLens AI — Resume intelligence</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="layout">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#analyze" data-nav="analyze"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></span><span>HireLens<span class="brand-ai"> AI</span></span></a>
+      <nav aria-label="Workspace">
+        <button class="nav active" data-nav="analyze" aria-current="page">Analyzer</button>
+        <button class="nav" data-nav="history">Saved reports <span id="history-count" class="count">0</span></button>
+        <button class="nav" data-nav="guide">Methodology</button>
+      </nav>
+      <div class="header-actions"><button id="header-start" class="btn primary header-start" type="button">Start analysis</button><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><span aria-hidden="true">☀</span></button></div>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <span id="crumb" class="sr-only" aria-live="polite">Analyzer</span>
+      <section id="analyze-view">
+        <section class="hero cinematic" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 id="hero-title">Your resume.<br><span>Your next move.</span></h1>
+            <p>See how your resume aligns with the job you want. Find the skills you match, discover gaps and make every application more intentional.</p>
+            <div class="hero-actions"><button id="start-analysis" class="btn primary" type="button">Analyze my resume</button><button id="sample" class="btn secondary" type="button">Explore demo</button></div>
+            <div class="hero-privacy"><span class="css-lock" aria-hidden="true"></span> Free to use. Private by design.</div>
+          </div>
+          <div class="hero-visual">
+            <div class="preview-wrap" aria-label="Illustrative resume analysis generated from fictional sample documents">
+              <div class="preview-window">
+                <div class="preview-header"><div class="preview-brand"><span class="preview-mark" aria-hidden="true">H</span> HireLens AI</div><span class="preview-label">Example analysis</span></div>
+                <div class="preview-body">
+                  <div class="preview-title"><div><h2>Resume match report</h2><p>Junior Full-Stack Developer</p></div><span class="preview-file">Sample resume</span></div>
+                  <div class="preview-score-card">
+                    <div class="preview-score" id="preview-score"><div class="preview-ring" aria-hidden="true"></div><div><span class="preview-caption">Overall match</span><strong id="preview-percentage">—</strong><small>Text alignment</small></div></div>
+                    <div class="preview-breakdown"><div class="preview-bar-block"><div><span>Skills coverage</span><strong id="preview-skills">—</strong></div><div class="preview-track"><i id="preview-skills-bar"></i></div></div><div class="preview-bar-block"><div><span>Keyword coverage</span><strong id="preview-keywords">—</strong></div><div class="preview-track secondary-tone"><i id="preview-keywords-bar"></i></div></div><p>Skill and keyword analysis</p></div>
+                  </div>
+                  <div class="preview-stats"><div><span>Skills matched</span><strong id="preview-matches">—</strong></div><div><span>Skills to review</span><strong id="preview-gaps">—</strong></div><div><span>Keyword overlap</span><strong id="preview-overlap">—</strong></div></div>
+                  <div class="preview-bottom"><div><h3>Matched skills</h3><div id="preview-matched-tags" class="preview-tags"></div></div><div><h3>Skills to review</h3><div id="preview-missing-tags" class="preview-tags gaps"></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="workspace-toolbar" id="workspace"><div><h2>Resume analyzer</h2><p>Compare your resume with a specific job description.</p></div><span id="input-readiness" class="readiness" aria-live="polite">0 of 2 inputs ready</span></div>
+        <div class="input-grid">
+          <section class="panel input-card">
+            <div class="card-head"><div class="icon-square indigo"><span class="css-doc" aria-hidden="true"></span></div><div><h2>Your resume</h2><p>Upload a file or paste your text.</p></div><span class="input-state" id="resume-ready">Required</span></div>
+            <label class="upload" for="file" id="dropzone" tabindex="0"><span class="upload-icon" aria-hidden="true"><span class="css-upload"></span></span><span><strong>Choose a file or drag it here</strong><small>PDF or TXT · up to 10 MB</small></span><span class="file-button">Select file</span><input id="file" type="file" accept=".pdf,.txt,application/pdf,text/plain" hidden></label>
+            <p id="file-status" class="file-status" aria-live="polite"></p>
+            <label for="resume" class="field-label">Resume text <span>Editable after upload</span></label>
+            <textarea id="resume" placeholder="Paste your resume here…&#10;&#10;Experience, education, projects, skills…" spellcheck="false"></textarea>
+            <div class="field-footer"><span id="resume-count">0 words</span><button id="clear-resume" class="text-btn">Clear</button></div>
+          </section>
+          <section class="panel input-card">
+            <div class="card-head"><div class="icon-square teal"><span class="css-briefcase" aria-hidden="true"></span></div><div><h2>Target job</h2><p>Paste the full job posting for comparison.</p></div><span class="input-state" id="job-ready">Required</span></div>
+            <div class="fields"><div><label class="field-label" for="role">Job title <span>Optional</span></label><input id="role" placeholder="e.g. Junior Software Engineer" maxlength="100"></div><div><label class="field-label" for="company">Company <span>Optional</span></label><input id="company" placeholder="e.g. Acme" maxlength="100"></div></div>
+            <label class="field-label" for="job">Job description</label>
+            <textarea id="job" placeholder="Paste the role's responsibilities, qualifications and required skills here…" spellcheck="false"></textarea>
+            <div class="field-footer"><span id="job-count">0 words</span><button id="clear-job" class="text-btn">Clear</button></div>
+          </section>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <div class="action-area"><div class="privacy-copy"><span class="css-lock" aria-hidden="true"></span><p><strong>Your resume stays on your device.</strong><span>No account, uploads to a server, or paid API required.</span></p></div><button class="btn primary" id="analyze-btn"><span class="spark" aria-hidden="true">✦</span> Analyze match</button></div>
+        <div class="section-heading"><h2>Analysis report</h2><span id="report-caption" class="muted">Your results will appear here</span></div>
+        <section id="empty-results" class="panel empty report-empty"><div class="empty-graphic" aria-hidden="true"><div class="mini-ring"><span></span></div><div class="mini-bars"><i></i><i></i><i></i></div></div><div class="empty-copy"><h3>Your insights are one comparison away.</h3><p>Analyze both documents to see your match estimate, skills to review and personalized improvement suggestions.</p><button class="text-btn" id="empty-sample">Explore a sample analysis</button></div></section>
+        <section id="results" hidden aria-live="polite"></section>
+      </section>
+      <section id="history-view" hidden><div class="page-heading"><div><h1>Saved reports</h1><p>Review comparisons you've saved locally on this device.</p></div><button class="btn secondary" id="clear-history">Clear history</button></div><div id="history-list"></div></section>
+      <section id="guide-view" hidden><div class="page-heading"><div><h1>How scoring works</h1><p>Transparent analysis, so you know what the numbers mean.</p></div></div>
+        <div class="guide-grid"><div class="panel guide"><div class="icon-square indigo">%</div><h2>Skill coverage · 70%</h2><p>We detect recognized skills in the job description using a curated vocabulary and common aliases. Coverage is the proportion of those skills also detected in your resume.</p></div><div class="panel guide"><div class="icon-square teal">Aa</div><h2>Keyword coverage · 30%</h2><p>We normalize text, remove common words, and compare job-specific terms. Repeated job terms receive logarithmic weighting, then we calculate the percentage of term weight found in the resume.</p></div><div class="panel guide"><div class="icon-square amber">✓</div><h2>What the score means</h2><p>The weighted result estimates textual alignment, not ability, qualifications or selection probability. When no recognized job skills are found, it uses keyword coverage alone.</p></div><div class="panel guide"><div class="icon-square indigo">◈</div><h2>Privacy and limitations</h2><p>Files are parsed locally. HireLens does not upload your resume, run OCR on scanned PDFs, validate claims or reproduce any employer’s applicant tracking system. Save reports only if you want them stored in this browser.</p></div></div>
+      </section>
+      <footer><span>HireLens AI · Explainable resume matching</span><span>Built for job seekers, not hiring decisions.</span></footer>
+    </div>
+  </main>
+</div>
+<script type="module" src="app.mjs"></script>
+</body></html>
